@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoverBnB — Crée ta cover Airbnb parfaite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0B1628; color: #E8E4DC; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(11,22,40,0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid rgba(200,169,110,0.1); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #C8A96E; }
+        .nav-links a { color: #E8E4DC; text-decoration: none; margin-left: 30px; font-size: 14px; opacity: 0.7; transition: opacity 0.3s; }
+        .nav-links a:hover { opacity: 1; color: #C8A96E; }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 60px; background: radial-gradient(ellipse at top, rgba(200,169,110,0.08) 0%, transparent 60%); }
+        .hero-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #C8A96E; border: 1px solid rgba(200,169,110,0.3); margin-bottom: 24px; letter-spacing: 1px; text-transform: uppercase; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 700; line-height: 1.1; margin-bottom: 20px; background: linear-gradient(135deg, #E8E4DC 30%, #C8A96E 70%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 18px; max-width: 600px; line-height: 1.7; opacity: 0.6; margin-bottom: 40px; }
+        .cta-btn { display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #C8A96E, #E2CC96); color: #0B1628; font-weight: 700; font-size: 16px; border-radius: 12px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 6px 30px rgba(200,169,110,0.3); }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(200,169,110,0.4); }
+        .features { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+        .features h2 { font-family: 'Playfair Display', serif; font-size: 36px; text-align: center; margin-bottom: 60px; color: #C8A96E; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: rgba(200,169,110,0.04); border: 1px solid rgba(200,169,110,0.1); border-radius: 16px; padding: 32px; transition: border-color 0.3s, transform 0.3s; }
+        .feature-card:hover { border-color: rgba(200,169,110,0.3); transform: translateY(-4px); }
+        .feature-icon { font-size: 32px; margin-bottom: 16px; }
+        .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #E8E4DC; }
+        .feature-card p { font-size: 14px; line-height: 1.6; opacity: 0.5; }
+        .pricing { padding: 100px 40px; text-align: center; }
+        .pricing h2 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 16px; color: #C8A96E; }
+        .pricing .subtitle { opacity: 0.5; margin-bottom: 50px; font-size: 15px; }
+        .price-card { max-width: 420px; margin: 0 auto; background: linear-gradient(145deg, rgba(200,169,110,0.08), rgba(200,169,110,0.02)); border: 1px solid rgba(200,169,110,0.2); border-radius: 20px; padding: 44px; }
+        .price-tag { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: #C8A96E; }
+        .price-tag span { font-size: 18px; opacity: 0.6; font-family: 'Inter', sans-serif; }
+        .price-note { font-size: 13px; opacity: 0.4; margin: 8px 0 28px; }
+        .price-features { text-align: left; margin-bottom: 32px; }
+        .price-features li { list-style: none; padding: 8px 0; font-size: 14px; opacity: 0.7; }
+        .price-features li::before { content: '\2713 '; color: #C8A96E; font-weight: 700; }
+        footer { padding: 40px; text-align: center; border-top: 1px solid rgba(200,169,110,0.1); }
+        footer p { font-size: 12px; opacity: 0.3; }
+        footer a { color: #C8A96E; text-decoration: none; opacity: 0.5; font-size: 12px; }
+        footer a:hover { opacity: 1; }
+        @media (max-width: 768px) { .hero h1 { font-size: 36px; } nav { padding: 16px 20px; } .nav-links { display: none; } .features, .pricing { padding: 60px 20px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CoverBnB</div>
+        <div class="nav-links">
+            <a href="#features">Fonctionnalités</a>
+            <a href="#pricing">Tarifs</a>
+            <a href="/privacy">Confidentialité</a>
+        </div>
+    </nav>
+    <section class="hero">
+        <span class="hero-badge">Studio Design pour Airbnb</span>
+        <h1>Crée ta cover Airbnb parfaite</h1>
+        <p>Studio Design, Smart Writer, Organizer — tous les outils pour créer des visuels professionnels et booster tes réservations Airbnb.</p>
+        <a href="https://apps.apple.com" class="cta-btn">Télécharger sur l'App Store</a>
+    </section>
+    <section class="features" id="features">
+        <h2>Tout ce dont tu as besoin</h2>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon">📸</div><h3>Studio Design</h3><p>Crée des covers et visuels magnifiques avec des templates professionnels. 9 templates par pièce, styles créatifs exclusifs.</p></div>
+            <div class="feature-card"><div class="feature-icon">✍️</div><h3>Smart Writer</h3><p>Génère des titres accrocheurs, descriptions optimisées et réponses aux avis. Messages types pour chaque situation.</p></div>
+            <div class="feature-card"><div class="feature-icon">📋</div><h3>Organizer</h3><p>Planifie et organise la gestion de ton logement avec des checklists intelligentes et un suivi structuré.</p></div>
+            <div class="feature-card"><div class="feature-icon">🗺️</div><h3>Cover Phare + Créatifs</h3><p>8 styles créatifs uniques : Map, Vinyle, Passeport, Pellicule et plus. Démarque-toi des autres annonces.</p></div>
+            <div class="feature-card"><div class="feature-icon">📶</div><h3>Carte WiFi</h3><p>Génère une carte WiFi élégante avec QR code pour tes invités. 8 styles disponibles.</p></div>
+            <div class="feature-card"><div class="feature-icon">📐</div><h3>Redimensionnement Social</h3><p>Redimensionne tes visuels pour 7 formats de réseaux sociaux en un clic. Instagram, Facebook, Pinterest...</p></div>
+        </div>
+    </section>
+    <section class="pricing" id="pricing">
+        <h2>CoverBnB PRO</h2>
+        <p class="subtitle">Achat unique — pas d'abonnement</p>
+        <div class="price-card">
+            <div class="price-tag">4,99 € <span>une seule fois</span></div>
+            <p class="price-note">Paiement unique · Accès à vie</p>
+            <ul class="price-features">
+                <li>9 templates par pièce (au lieu de 3)</li>
+                <li>Cover Phare + 8 styles créatifs</li>
+                <li>Export HD illimité sans watermark</li>
+                <li>Pack Annonce Complète</li>
+                <li>Templates exclusifs (Bath Day, Cinematic, Palace...)</li>
+                <li>Mises à jour gratuites chaque saison</li>
+            </ul>
+            <a href="https://apps.apple.com" class="cta-btn" style="display:block; text-align:center;">Télécharger l'app</a>
+        </div>
+    </section>
+    <footer>
+        <p style="margin-bottom: 8px;"><a href="/privacy">Politique de confidentialité</a> · <a href="mailto:charlesrocher75@gmail.com">Contact</a></p>
+        <p>&copy; 2025 CoverBnB. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
